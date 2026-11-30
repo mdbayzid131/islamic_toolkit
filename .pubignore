@@ -21,5 +21,6 @@ doc/
 /build/
 /coverage/
 
-# Screenshots and GIF are hosted via GitHub raw URLs in README.md
-screenshots/
+# screenshots/ folder is included so pub.dev can show thumbnail images
+# Only exclude the large demo GIF (included via GitHub URL in README)
+screenshots/demo.gif

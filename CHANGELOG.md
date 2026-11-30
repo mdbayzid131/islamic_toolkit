@@ -1,3 +1,7 @@
+## 0.1.2
+
+* Added `screenshots` metadata in `pubspec.yaml` so pub.dev shows package thumbnail images in search results and on the package page.
+
 ## 0.1.1
 
 * Fixed `PrayerTimesListView` active `Next` highlight to automatically refresh when a prayer time passes (staying in sync with `NextPrayerBanner`).
