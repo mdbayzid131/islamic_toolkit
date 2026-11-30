@@ -1,3 +1,7 @@
+## 0.1.3
+
+* Reordered screenshots: Qibla Compass is now the first (thumbnail) image in pub.dev search results.
+
 ## 0.1.2
 
 * Added `screenshots` metadata in `pubspec.yaml` so pub.dev shows package thumbnail images in search results and on the package page.
