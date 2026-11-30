@@ -190,4 +190,4 @@ import 'package:islamic_toolkit/hijri.dart';
 
 ## Contributing & Issues
 
-Contributions, bug reports, and feature requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions, bug reports, and feature requests are welcome on [GitHub](https://github.com/mdbayzid131/islamic_toolkit) and [GitHub Issues](https://github.com/mdbayzid131/islamic_toolkit/issues).

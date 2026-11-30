@@ -5,7 +5,7 @@ Thank you for helping improve `islamic_toolkit`!
 ## Development Setup
 
 ```bash
-git clone https://github.com/example/islamic_toolkit.git
+git clone https://github.com/mdbayzid131/islamic_toolkit.git
 cd islamic_toolkit
 flutter pub get
 flutter test
