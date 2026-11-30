@@ -1,6 +1,6 @@
 name: islamic_toolkit
 description: "Modular all-in-one Islamic Flutter package with offline Prayer Times, Qibla Compass, Hijri Calendar, multi-language localization, and customizable UI widgets."
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/mdbayzid131/islamic_toolkit
 issue_tracker: https://github.com/mdbayzid131/islamic_toolkit/issues
 topics:

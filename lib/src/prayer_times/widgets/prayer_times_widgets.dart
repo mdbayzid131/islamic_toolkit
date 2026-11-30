@@ -356,7 +356,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
 }
 
 /// Customizable list widget displaying daily prayer times with icons and active highlight.
-class PrayerTimesListView extends StatelessWidget {
+class PrayerTimesListView extends StatefulWidget {
   /// Calculated prayer times to display.
   final PrayerTimes prayerTimes;
 
@@ -364,6 +364,9 @@ class PrayerTimesListView extends StatelessWidget {
   final PrayerTimesTheme theme;
 
   /// Reference time used to determine the highlighted next prayer.
+  ///
+  /// When `null`, the widget uses [DateTime.now] and automatically updates the
+  /// active highlight as each prayer time passes.
   final DateTime? referenceTime;
 
   /// Whether this list scrolls independently (`false` by default for embedding).
@@ -395,6 +398,49 @@ class PrayerTimesListView extends StatelessWidget {
     this.itemBuilder,
   });
 
+  @override
+  State<PrayerTimesListView> createState() => _PrayerTimesListViewState();
+}
+
+class _PrayerTimesListViewState extends State<PrayerTimesListView> {
+  Timer? _nextPrayerTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleNextUpdate();
+  }
+
+  @override
+  void didUpdateWidget(covariant PrayerTimesListView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.prayerTimes != widget.prayerTimes ||
+        oldWidget.referenceTime != widget.referenceTime) {
+      _scheduleNextUpdate();
+    }
+  }
+
+  @override
+  void dispose() {
+    _nextPrayerTimer?.cancel();
+    super.dispose();
+  }
+
+  void _scheduleNextUpdate() {
+    _nextPrayerTimer?.cancel();
+    if (widget.referenceTime != null) return;
+
+    final now = DateTime.now();
+    final remaining = widget.prayerTimes.timeUntilNextPrayer(now);
+    if (remaining == null) return;
+
+    _nextPrayerTimer = Timer(remaining + const Duration(seconds: 1), () {
+      if (!mounted) return;
+      setState(() {});
+      _scheduleNextUpdate();
+    });
+  }
+
   static IconData _iconFor(PrayerType type) {
     switch (type) {
       case PrayerType.fajr:
@@ -414,9 +460,10 @@ class PrayerTimesListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final now = referenceTime ?? DateTime.now();
-    final next = prayerTimes.nextPrayer(now);
+    final now = widget.referenceTime ?? DateTime.now();
+    final next = widget.prayerTimes.nextPrayer(now);
     final colorScheme = Theme.of(context).colorScheme;
+    final theme = widget.theme;
     final locale = theme.locale;
 
     final entries =
@@ -425,17 +472,17 @@ class PrayerTimesListView extends StatelessWidget {
             (
               type: null,
               label: locale.tahajjudLabel,
-              time: prayerTimes.lastThirdOfNight,
+              time: widget.prayerTimes.lastThirdOfNight,
               icon: Icons.bedtime_outlined,
             ),
           if (theme.showImsak)
             (
               type: null,
               label: theme.resolvedImsakLabel,
-              time: prayerTimes.imsak,
+              time: widget.prayerTimes.imsak,
               icon: Icons.hourglass_bottom,
             ),
-          for (final entry in prayerTimes.toMap().entries) ...[
+          for (final entry in widget.prayerTimes.toMap().entries) ...[
             if (theme.showSunrise || entry.key != PrayerType.sunrise)
               (
                 type: entry.key,
@@ -447,23 +494,23 @@ class PrayerTimesListView extends StatelessWidget {
               (
                 type: null,
                 label: locale.ishraqLabel,
-                time: prayerTimes.ishraq,
+                time: widget.prayerTimes.ishraq,
                 icon: Icons.wb_sunny,
               ),
           ],
         ];
 
     return ListView.separated(
-      shrinkWrap: shrinkWrap,
-      physics: physics,
+      shrinkWrap: widget.shrinkWrap,
+      physics: widget.physics,
       itemCount: entries.length,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final item = entries[index];
         final isNext = item.type != null && item.type == next;
 
-        if (item.type != null && itemBuilder != null) {
-          return itemBuilder!(context, item.type!, item.time, isNext);
+        if (item.type != null && widget.itemBuilder != null) {
+          return widget.itemBuilder!(context, item.type!, item.time, isNext);
         }
 
         final cardColor = isNext
@@ -481,8 +528,8 @@ class PrayerTimesListView extends StatelessWidget {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(theme.borderRadius),
-            onTap: item.type != null && onPrayerTap != null
-                ? () => onPrayerTap!(item.type!, item.time)
+            onTap: item.type != null && widget.onPrayerTap != null
+                ? () => widget.onPrayerTap!(item.type!, item.time)
                 : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

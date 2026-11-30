@@ -1,3 +1,8 @@
+## 0.1.1
+
+* Fixed `PrayerTimesListView` active `Next` highlight to automatically refresh when a prayer time passes (staying in sync with `NextPrayerBanner`).
+* Added package screenshots and demo GIF in `README.md`.
+
 ## 0.1.0
 
 * Added offline astronomical Prayer Times calculator (`Bangladesh`, `Karachi`, `MWL`, `ISNA`, `Egypt`, `Umm al-Qura`, `Dubai`, `Singapore`, `Tehran`, `Custom`) with Hanafi/Shafi'i Asr support, `imsak`, `ishraq`, `midnight`, `lastThirdOfNight` (Tahajjud), and monthly schedule generation (`calculateMonth` / `calculateRange`).

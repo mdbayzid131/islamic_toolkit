@@ -1,0 +1,25 @@
+# Include standard gitignore exclusions because .pubignore overrides .gitignore
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+.idea/
+/pubspec.lock
+**/doc/api/
+doc/
+.dart_tool/
+.flutter-plugins-dependencies
+/build/
+/coverage/
+
+# Screenshots and GIF are hosted via GitHub raw URLs in README.md
+screenshots/

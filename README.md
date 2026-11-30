@@ -32,13 +32,25 @@ A production-ready, modular Islamic Flutter package combining **Offline Prayer T
 
 ---
 
+## Screenshots & Demo
+
+| Prayer Times (Light / EN) | Prayer Times (Dark Gold / বাংলা) | Qibla Compass | Monthly & Hijri Schedule |
+| :---: | :---: | :---: | :---: |
+| ![Prayer Times](https://raw.githubusercontent.com/mdbayzid131/islamic_toolkit/main/screenshots/prayer_times.png) | ![Prayer Times Bangla Dark](https://raw.githubusercontent.com/mdbayzid131/islamic_toolkit/main/screenshots/prayer_times_bn_dark.png) | ![Qibla Compass](https://raw.githubusercontent.com/mdbayzid131/islamic_toolkit/main/screenshots/qibla.png) | ![Monthly Schedule](https://raw.githubusercontent.com/mdbayzid131/islamic_toolkit/main/screenshots/schedule.png) |
+
+### Interactive Demo
+
+![Islamic Toolkit Demo](https://raw.githubusercontent.com/mdbayzid131/islamic_toolkit/main/screenshots/demo.gif)
+
+---
+
 ## Getting Started
 
 Add `islamic_toolkit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  islamic_toolkit: ^0.1.0
+  islamic_toolkit: ^0.1.1
 ```
 
 Or install via CLI:
