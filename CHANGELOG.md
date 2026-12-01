@@ -1,3 +1,7 @@
+## 0.1.4
+
+* Resolved static analysis `material.dart` deprecation lints for Flutter 3.47+ while preserving backward compatibility across older Flutter versions.
+
 ## 0.1.3
 
 * Reordered screenshots: Qibla Compass is now the first (thumbnail) image in pub.dev search results.

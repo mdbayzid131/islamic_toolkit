@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:islamic_toolkit/islamic_toolkit.dart';
 
