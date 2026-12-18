@@ -1,3 +1,7 @@
+## 0.1.5
+
+* Updated the installation example to use the current package version.
+
 ## 0.1.4
 
 * Resolved static analysis `material.dart` deprecation lints for Flutter 3.47+ while preserving backward compatibility across older Flutter versions.

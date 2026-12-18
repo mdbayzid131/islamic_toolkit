@@ -50,7 +50,7 @@ Add `islamic_toolkit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  islamic_toolkit: ^0.1.1
+  islamic_toolkit: ^0.1.5
 ```
 
 Or install via CLI:
